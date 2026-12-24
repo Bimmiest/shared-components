@@ -17,7 +17,7 @@ Svelte components, colours and design rules that several web apps share.
 
 - **Components on [Bits UI](https://bits-ui.com)**: `Badge`, `Button`, `Icon`, `Panel` and `Tabs`.
 - **One set of colour roles** in light and dark, with a contrast that a test holds.
-- **[Design rules](docs/design-rules.md)**, each with the check that holds it.
+- **One [design guide](docs/design-rules.md)**, where each rule names the check that holds it.
 - **Plain source**: no build step, no registry, and no dependency of its own.
 
 ## Overview
@@ -26,8 +26,8 @@ The package gives an app its controls and its look. An app that has a hue of
 its own sets the colour roles again, and keeps the components.
 
 It is for the apps of one author, and it is young: a prop can change with any
-commit. It is not a general component library. A component arrives when a
-second app needs it.
+commit. It is not a general component library. A control goes here first, and
+a part that shows the data of one app stays in that app.
 
 ## Demo
 
