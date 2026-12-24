@@ -13,15 +13,21 @@
     { value: 'light', label: 'Light' },
     { value: 'dark', label: 'Dark' },
   ];
+  const PALETTES = ['Slate', 'Graphite', 'Stone', 'Moss', 'Indigo', 'Plum'].map((label) => ({
+    value: label.toLowerCase(),
+    label,
+  }));
   const ICONS = Object.keys(ICON_PATHS) as IconName[];
 
   let theme = $state('system');
+  let palette = $state('slate');
   let view = $state('one');
   let period = $state('day');
 
   $effect(() => {
     if (theme === 'system') delete document.documentElement.dataset['theme'];
     else document.documentElement.dataset['theme'] = theme;
+    document.documentElement.dataset['palette'] = palette;
   });
 </script>
 
@@ -34,6 +40,14 @@
     options={THEMES}
     onchange={(next: string) => {
       theme = next;
+    }}
+  />
+  <SegmentedControl
+    label="Palette"
+    value={palette}
+    options={PALETTES}
+    onchange={(next: string) => {
+      palette = next;
     }}
   />
 

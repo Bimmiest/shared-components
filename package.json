@@ -31,6 +31,7 @@
     },
     "./*.ts": "./src/*.ts",
     "./tokens.css": "./src/tokens.css",
+    "./palettes.css": "./src/palettes.css",
     "./base.css": "./src/base.css",
     "./package.json": "./package.json"
   },

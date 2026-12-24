@@ -91,12 +91,39 @@ export function customProperties(css: string): ReadonlyMap<string, string> {
   );
 }
 
-/** The colour that `value` is in `theme`: a colour, a `var()` of one, or a `light-dark()` of two. */
+/** A colour of the structure: a lightness, a chroma times the strength of the palette, and the hue of the palette. */
+const STRUCTURE = /^oklch\(([\d.]+)% calc\(([\d.]+) \* var\(--strength\)\) var\(--hue\)\)$/;
+
+/** The colour `#rrggbb` of an OKLCH colour (Ottosson's OKLab matrices). Throws for a colour that sRGB does not have. */
+export function hexOf(lightness: number, chroma: number, hue: number): string {
+  const a = chroma * Math.cos((hue * Math.PI) / 180);
+  const b = chroma * Math.sin((hue * Math.PI) / 180);
+  const l = (lightness + 0.3963377774 * a + 0.2158037573 * b) ** 3;
+  const m = (lightness - 0.1055613458 * a - 0.0638541728 * b) ** 3;
+  const s = (lightness - 0.0894841775 * a - 1.291485548 * b) ** 3;
+  const channels = [
+    4.0767416621 * l - 3.3077115913 * m + 0.2309699292 * s,
+    -1.2684380046 * l + 2.6097574011 * m - 0.3413193965 * s,
+    -0.0041960863 * l - 0.7034186147 * m + 1.707614701 * s,
+  ].map((value) => Math.round((value <= 0.0031308 ? value * 12.92 : 1.055 * value ** (1 / 2.4) - 0.055) * 255));
+  if (channels.some((value) => !(value >= 0 && value <= 255))) {
+    throw new Error(`Not in sRGB: oklch(${String(lightness)} ${String(chroma)} ${String(hue)})`);
+  }
+  return `#${channels.map((value) => value.toString(16).padStart(2, '0')).join('')}`;
+}
+
+/** The colour that `value` is in `theme`: a colour, one of the structure, a `var()` of one, or a `light-dark()` of two. */
 function resolve(properties: ReadonlyMap<string, string>, value: string, theme: ThemeName): string {
   const both = /^light-dark\((.+),\s*(.+)\)$/.exec(value);
   if (both !== null) {
     const [, light = '', dark = ''] = both;
     return resolve(properties, theme === 'light' ? light : dark, theme);
+  }
+  const structure = STRUCTURE.exec(value);
+  if (structure !== null) {
+    const [, lightness, chroma] = structure;
+    const strength = Number(properties.get('strength'));
+    return hexOf(Number(lightness) / 100, Number(chroma) * strength, Number(properties.get('hue')));
   }
   const reference = /^var\(--([a-z0-9-]+)\)$/.exec(value);
   if (reference === null) return value;

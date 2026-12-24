@@ -23,7 +23,7 @@ Svelte components, colours and design rules that several web apps share.
 ## Overview
 
 The package gives an app its controls and its look. An app that has a hue of
-its own sets the colour roles again, and keeps the components.
+its own takes a palette, and keeps the components.
 
 It is for the apps of one author, and it is young: a prop can change with any
 commit. It is not a general component library. A control goes here first, and
@@ -49,7 +49,8 @@ a part that shows the data of one app stays in that app.
 ```
 
 Import `shared-components/tokens.css` and then `shared-components/base.css` one
-time, in the root of the app.
+time, in the root of the app. For a palette that is not slate, also import
+`shared-components/palettes.css`, and set `data-palette="moss"` on `<html>`.
 
 ## Installation
 

@@ -2,37 +2,41 @@
  * The colour roles, the type scale and the shape of each front end
  * (docs/design-rules.md). A component names a role and never a colour.
  *
- * The values are a quiet slate, made in OKLCH. An app that has a hue of its
- * own sets the roles again after this file, and holds them to `PAIRS` in
- * `contrast.ts`.
+ * The structure is made in OKLCH from one hue, a quiet slate here. For a
+ * different one, take a palette of palettes.css. An app that sets a role again
+ * after this file holds its values to `PAIRS` in `contrast.ts`.
  */
 
 :root {
+  /* The palette (palettes.css). */
+  --hue: 264;
+  --strength: 1;
+
   /* The ground. */
-  --ground: light-dark(#f2f3f6, #0d0f14);
-  --surface: light-dark(#fdfdfe, #16191e);
-  --raised: light-dark(#e6e8ec, #22262d);
-  --overlay: light-dark(#fdfdfe, #22262d);
-  --line: light-dark(#d1d4da, #30343c);
-  --line-soft: light-dark(#e6e8ec, #22262d);
-  --line-control: light-dark(#7c8089, #6f757f);
-  --ink: light-dark(#15181f, #e9ebef);
-  --ink-muted: light-dark(#545860, #a4a8b0);
+  --ground: light-dark(oklch(96.4% calc(0.004 * var(--strength)) var(--hue)), oklch(16.9% calc(0.011 * var(--strength)) var(--hue)));
+  --surface: light-dark(oklch(99.4% calc(0.001 * var(--strength)) var(--hue)), oklch(21.2% calc(0.011 * var(--strength)) var(--hue)));
+  --raised: light-dark(oklch(93.1% calc(0.006 * var(--strength)) var(--hue)), oklch(26.8% calc(0.014 * var(--strength)) var(--hue)));
+  --overlay: light-dark(oklch(99.4% calc(0.001 * var(--strength)) var(--hue)), oklch(26.8% calc(0.014 * var(--strength)) var(--hue)));
+  --line: light-dark(oklch(86.9% calc(0.009 * var(--strength)) var(--hue)), oklch(32.4% calc(0.015 * var(--strength)) var(--hue)));
+  --line-soft: light-dark(oklch(93.1% calc(0.006 * var(--strength)) var(--hue)), oklch(26.8% calc(0.014 * var(--strength)) var(--hue)));
+  --line-control: light-dark(oklch(59.9% calc(0.014 * var(--strength)) var(--hue)), oklch(56.1% calc(0.017 * var(--strength)) var(--hue)));
+  --ink: light-dark(oklch(20.9% calc(0.015 * var(--strength)) var(--hue)), oklch(94% calc(0.006 * var(--strength)) var(--hue)));
+  --ink-muted: light-dark(oklch(46% calc(0.014 * var(--strength)) var(--hue)), oklch(73.1% calc(0.012 * var(--strength)) var(--hue)));
 
   /* Structure and action. */
-  --nav: #191e28;
-  --nav-active: #303848;
-  --nav-line: #323845;
-  --on-nav: #f3f5fa;
-  --on-nav-muted: #bdc4d2;
-  --action: light-dark(#41506c, #546383);
-  --action-hover: light-dark(#546383, #465574);
+  --nav: oklch(23.5% calc(0.021 * var(--strength)) var(--hue));
+  --nav-active: oklch(34% calc(0.03 * var(--strength)) var(--hue));
+  --nav-line: oklch(34% calc(0.024 * var(--strength)) var(--hue));
+  --on-nav: oklch(97% calc(0.007 * var(--strength)) var(--hue));
+  --on-nav-muted: oklch(81.9% calc(0.021 * var(--strength)) var(--hue));
+  --action: light-dark(oklch(43% calc(0.05 * var(--strength)) var(--hue)), oklch(50% calc(0.055 * var(--strength)) var(--hue)));
+  --action-hover: light-dark(oklch(50% calc(0.055 * var(--strength)) var(--hue)), oklch(45% calc(0.055 * var(--strength)) var(--hue)));
   --on-action: #ffffff;
-  --link: light-dark(#42506b, #b9c8e5);
-  --tint: light-dark(#eaeff7, #242a36);
-  --tint-strong: light-dark(#d3dbeb, #3b4559);
-  --tint-line: light-dark(#acb8cf, #525e74);
-  --on-tint: light-dark(#2b354a, #dce5f5);
+  --link: light-dark(oklch(43.1% calc(0.048 * var(--strength)) var(--hue)), oklch(83.1% calc(0.044 * var(--strength)) var(--hue)));
+  --tint: light-dark(oklch(95.1% calc(0.012 * var(--strength)) var(--hue)), oklch(28.5% calc(0.024 * var(--strength)) var(--hue)));
+  --tint-strong: light-dark(oklch(89% calc(0.024 * var(--strength)) var(--hue)), oklch(39% calc(0.037 * var(--strength)) var(--hue)));
+  --tint-line: light-dark(oklch(78.1% calc(0.035 * var(--strength)) var(--hue)), oklch(48% calc(0.039 * var(--strength)) var(--hue)));
+  --on-tint: light-dark(oklch(32.9% calc(0.04 * var(--strength)) var(--hue)), oklch(92% calc(0.024 * var(--strength)) var(--hue)));
 
   /* Runs now. */
   --live: light-dark(#2987c8, #7fc5fe);

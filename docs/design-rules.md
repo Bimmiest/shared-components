@@ -48,7 +48,7 @@ looks.
 |---|---|
 | A component names a role (`--ink`, `--line`), and never a colour. | Test |
 | The structure is a quiet neutral. A strong colour is only for a state or the main action. | Review |
-| Each app can have its own hue. The states have the same colours in each app. | Review |
+| An app takes a palette from `src/palettes.css`: slate, graphite, stone, moss, indigo or plum. The states have the same colours in each one. | Test |
 | Light and dark come from the same roles. Body text has a contrast of 7, other text 4.5, and a control or a mark 3. | Test |
 | A font size is a step of the scale, or relative to its text. | Test |
 | Mono is only for data that a person copies or compares: an ID, a path, a command. | Review |
