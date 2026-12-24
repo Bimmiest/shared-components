@@ -1,0 +1,29 @@
+/*
+ * The palettes to choose from. Import this file after tokens.css, and set
+ * `data-palette` on the root element. With none, the palette is slate.
+ *
+ * A palette is one hue and the strength of its colour. The states, the focus
+ * and the shadows are the same in each one. `contrast.test.ts` holds each
+ * palette to its contrast.
+ */
+
+:root[data-palette='graphite'] {
+  --hue: 264;
+  --strength: 0.15;
+}
+:root[data-palette='stone'] {
+  --hue: 70;
+  --strength: 0.6;
+}
+:root[data-palette='moss'] {
+  --hue: 150;
+  --strength: 0.8;
+}
+:root[data-palette='indigo'] {
+  --hue: 280;
+  --strength: 1.5;
+}
+:root[data-palette='plum'] {
+  --hue: 325;
+  --strength: 1.1;
+}

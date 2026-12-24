@@ -1,9 +1,16 @@
 import { readFileSync } from 'node:fs';
 import { describe, expect, it } from 'vitest';
-import { contrast, contrastOf, customProperties, luminance, PAIRS, roleColours } from './contrast.ts';
+import { contrast, contrastOf, customProperties, hexOf, luminance, PAIRS, roleColours } from './contrast.ts';
 
 // From the root of the repository, where the tests run.
 const TOKENS = readFileSync('src/tokens.css', 'utf8');
+/** Each palette, with the hue and the strength that it sets. */
+const PALETTES = [
+  ['slate', ''],
+  ...[...readFileSync('src/palettes.css', 'utf8').matchAll(/data-palette='([a-z]+)'\] \{([^}]*)\}/g)].map(
+    ([, name = '', css = '']) => [name, css] as const,
+  ),
+] as const;
 
 describe('the WCAG formula', () => {
   it.each([
@@ -22,6 +29,19 @@ describe('the WCAG formula', () => {
 
   it.each(['red', '#fff', '#12345g', 'var(--x)'])('refuses %j, which is not a colour #rrggbb', (colour) => {
     expect(() => luminance(colour)).toThrow();
+  });
+});
+
+describe('a colour of the structure', () => {
+  it('is the same colour that a browser makes of it', () => {
+    // The values of CSS Color 4 for red, and for the middle grey.
+    expect(hexOf(0.62796, 0.25768, 29.23)).toBe('#ff0000');
+    expect(hexOf(0.59987, 0, 0)).toBe('#808080');
+  });
+
+  it('is refused when sRGB does not have it, and with no palette', () => {
+    expect(() => hexOf(0.5, 0.4, 150)).toThrow('Not in sRGB');
+    expect(() => roleColours(TOKENS.replace('--hue: 264;', ''), 'light')).toThrow('Not in sRGB');
   });
 });
 
@@ -53,10 +73,17 @@ describe('the reader of the tokens', () => {
   });
 });
 
-describe.each(['light', 'dark'] as const)('the %s theme', (theme) => {
-  const colours = roleColours(TOKENS, theme);
-
-  it.each(PAIRS.map((pair) => [pair.where, pair] as const))('keeps the contrast of %s', (_where, pair) => {
-    expect(contrastOf(pair, colours)).toBeGreaterThanOrEqual(pair.least);
-  });
+it('reads each palette of the file', () => {
+  expect(PALETTES.map(([name]) => name)).toEqual(['slate', 'graphite', 'stone', 'moss', 'indigo', 'plum']);
 });
+
+describe.each(PALETTES.flatMap(([name, css]) => [[name, 'light', css] as const, [name, 'dark', css] as const]))(
+  '%s, %s',
+  (_name, theme, css) => {
+    const colours = roleColours(`${TOKENS}${css}`, theme);
+
+    it.each(PAIRS.map((pair) => [pair.where, pair] as const))('keeps the contrast of %s', (_where, pair) => {
+      expect(contrastOf(pair, colours)).toBeGreaterThanOrEqual(pair.least);
+    });
+  },
+);
