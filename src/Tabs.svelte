@@ -3,8 +3,8 @@
   import type { Snippet } from 'svelte';
 
   /**
-   * A switch between two views or more of one thing, as tabs. The
-   * arrow keys move between the tabs, and a screen reader says which tab is
+   * A switch between two views or more of one thing, as tabs. For a choice of
+   * one value, use `SegmentedControl`. The arrow keys move between the tabs, and a screen reader says which tab is
    * selected. `panel` renders the view of the selected tab only. A tab with
    * `disabled` cannot be selected: the view says why.
    *
@@ -65,20 +65,16 @@
 <style>
   /* A long list goes on a second line, and does not widen the page. */
   .list {
-    display: inline-flex;
+    display: flex;
     flex-wrap: wrap;
-    max-width: 100%;
-    gap: 2px;
-    padding: 2px;
-    border: 1px solid var(--line-control);
-    border-radius: var(--radius);
-    background: var(--raised);
+    border-bottom: 1px solid var(--line);
   }
   .tab {
-    min-height: 32px;
-    padding: 4px 14px;
+    min-height: 36px;
+    margin-bottom: -1px;
+    padding: 4px 12px;
     border: 0;
-    border-radius: calc(var(--radius) - 2px);
+    border-bottom: 2px solid transparent;
     background: transparent;
     color: var(--ink-muted);
     font: inherit;
@@ -88,8 +84,8 @@
     color: var(--ink);
   }
   .tab[aria-selected='true'] {
-    background: var(--tint-strong);
-    color: var(--on-tint);
+    border-bottom-color: var(--link);
+    color: var(--ink);
     font-weight: 600;
   }
   .tab:disabled {
@@ -98,7 +94,12 @@
   }
   .tab:focus-visible {
     outline: 2px solid var(--focus);
-    outline-offset: 2px;
+    outline-offset: -2px;
+  }
+  @media (pointer: coarse) {
+    .tab {
+      min-height: 44px;
+    }
   }
   /* One column that cannot grow past the tabs: a long line of code scrolls in its own block. */
   .panel {

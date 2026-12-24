@@ -30,6 +30,21 @@ describe('the style of each component', () => {
     expect(sizes.filter((size) => !/^var\(--text-[a-z0-9]+\)$|^[\d.]+em$/.test(size))).toEqual([]);
   });
 
+  it.each(styles)('%s takes its space from the scale, or a hairline', (_file, css) => {
+    const sizes = [...css.matchAll(/(?:^|[\s;{])(?:gap|(?:margin|padding)[a-z-]*):\s*([^;]+);/g)].flatMap(
+      ([, value = '']) => [...value.matchAll(/-?[\d.]+px/g)].map(([size]) => Math.abs(Number.parseFloat(size))),
+    );
+
+    expect(sizes.filter((size) => ![1, 4, 8, 12, 16, 24, 32].includes(size))).toEqual([]);
+  });
+
+  it.each(styles.filter(([, css]) => css.includes('cursor: pointer')))(
+    '%s is 44 px on a touch screen',
+    (_file, css) => {
+      expect(css).toMatch(/@media \(pointer: coarse\) \{\s*\.[a-z-]+ \{\s*min-height: 44px;/);
+    },
+  );
+
   it('is a check that finds a colour', () => {
     expect(['color: #fff', 'color: rgb(0 0 0)', 'color: var(--ink)'].map((css) => COLOUR.test(css))).toEqual([
       true,

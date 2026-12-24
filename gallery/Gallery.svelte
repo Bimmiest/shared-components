@@ -3,6 +3,7 @@
   import Button from '../src/Button.svelte';
   import Icon from '../src/Icon.svelte';
   import Panel from '../src/Panel.svelte';
+  import SegmentedControl from '../src/SegmentedControl.svelte';
   import Tabs from '../src/Tabs.svelte';
   import { PAIRS } from '../src/contrast.ts';
   import { ICON_PATHS, type IconName } from '../src/icons.ts';
@@ -16,6 +17,7 @@
 
   let theme = $state('system');
   let view = $state('one');
+  let period = $state('day');
 
   $effect(() => {
     if (theme === 'system') delete document.documentElement.dataset['theme'];
@@ -26,85 +28,106 @@
 <main>
   <h1>shared-components</h1>
 
-  <Tabs
+  <SegmentedControl
     label="Theme"
     value={theme}
     options={THEMES}
     onchange={(next: string) => {
       theme = next;
     }}
-  >
-    {#snippet panel()}
-      <div class="grid">
-        <Panel title="Badge">
-          <div class="row">
-            <Badge tone="live" dot>Running</Badge>
-            <Badge tone="mark" icon="flag">Needs you</Badge>
-            <Badge tone="danger" icon="stop">Stopped</Badge>
-            <Badge icon="incomplete">Incomplete</Badge>
-            <Badge icon="check">In order</Badge>
-            <Badge tone="critical">Critical</Badge>
-            <Badge tone="tint">Selected</Badge>
-          </div>
-        </Panel>
+  />
 
-        <Panel title="Button">
-          <div class="row">
-            <Button tone="primary" icon="check">Save</Button>
-            <Button>Cancel</Button>
-            <Button tone="danger" icon="trash">Delete</Button>
-            <Button tone="quiet">Show all</Button>
-            <Button icon="edit" iconOnly>Edit</Button>
-            <Button disabled>Disabled</Button>
-            <Button href="#icons" icon="next">Link</Button>
-          </div>
-        </Panel>
-
-        <Panel title="Panel" glyph="database" tone="danger">
-          {#snippet actions()}<Button tone="quiet" icon="more" iconOnly>More</Button>{/snippet}
-          <p>With a glyph, an action and the danger edge.</p>
-        </Panel>
-
-        <Panel title="Tabs">
-          <Tabs
-            label="View"
-            value={view}
-            options={[
-              { value: 'one', label: 'One' },
-              { value: 'two', label: 'Two' },
-              { value: 'three', label: 'Three', disabled: true },
-            ]}
-            onchange={(next: string) => {
-              view = next;
-            }}
-          >
-            {#snippet panel(value: string)}<p>{value}</p>{/snippet}
-          </Tabs>
-        </Panel>
+  <div class="grid">
+    <Panel title="Badge">
+      <div class="row">
+        <Badge tone="live" dot>Running</Badge>
+        <Badge tone="mark" icon="flag">Needs you</Badge>
+        <Badge tone="danger" icon="stop">Stopped</Badge>
+        <Badge icon="incomplete">Incomplete</Badge>
+        <Badge icon="check">In order</Badge>
+        <Badge tone="critical">Critical</Badge>
+        <Badge tone="tint">Selected</Badge>
       </div>
+    </Panel>
 
-      <Panel title="Colour">
-        <div class="pairs">
-          {#each PAIRS as { fore, back, where } (where)}
-            <div class="pair" style:color="var(--{fore})" style:background="var(--{back})">{fore} / {back}</div>
-          {/each}
-        </div>
-      </Panel>
+    <Panel title="Button">
+      <div class="row">
+        <Button tone="primary" icon="check">Save</Button>
+        <Button>Cancel</Button>
+        <Button tone="danger" icon="trash">Delete</Button>
+        <Button tone="quiet">Show all</Button>
+        <Button icon="edit" iconOnly>Edit</Button>
+        <Button disabled>Disabled</Button>
+        <Button tone="primary" busy>Save</Button>
+        <Button href="#icons" icon="next">Link</Button>
+      </div>
+    </Panel>
 
-      <Panel title="Icon" id="icons">
-        <div class="icons">
-          {#each ICONS as name (name)}
-            <div class="icon"><Icon {name} size={22} />{name}</div>
-          {/each}
-        </div>
-      </Panel>
-    {/snippet}
-  </Tabs>
+    <Panel title="Panel" glyph="database" tone="danger">
+      {#snippet actions()}<Button tone="quiet" icon="more" iconOnly>More</Button>{/snippet}
+      <p>With a glyph, an action and the danger edge.</p>
+    </Panel>
+
+    <Panel title="SegmentedControl">
+      <SegmentedControl
+        label="Period"
+        value={period}
+        options={[
+          { value: 'day', label: 'Day' },
+          { value: 'week', label: 'Week' },
+          { value: 'year', label: 'Year', disabled: true },
+        ]}
+        onchange={(next: string) => {
+          period = next;
+        }}
+      />
+    </Panel>
+
+    <Panel title="Tabs">
+      <Tabs
+        label="View"
+        value={view}
+        options={[
+          { value: 'one', label: 'One' },
+          { value: 'two', label: 'Two' },
+          { value: 'three', label: 'Three', disabled: true },
+        ]}
+        onchange={(next: string) => {
+          view = next;
+        }}
+      >
+        {#snippet panel(value: string)}<p>{value}</p>{/snippet}
+      </Tabs>
+    </Panel>
+  </div>
+
+  <Panel title="Colour">
+    <div class="pairs">
+      {#each PAIRS as { fore, back, where } (where)}
+        <div class="pair" style:color="var(--{fore})" style:background="var(--{back})">{fore} / {back}</div>
+      {/each}
+    </div>
+  </Panel>
+
+  <Panel title="Icon" id="icons">
+    <div class="icons">
+      {#each ICONS as name (name)}
+        <div class="icon"><Icon {name} size={22} />{name}</div>
+      {/each}
+    </div>
+  </Panel>
 </main>
 
 <style>
   main {
+    display: grid;
+    justify-items: start;
+    gap: 16px;
     padding: 24px;
+  }
+  main > :global(section),
+  .grid {
+    width: 100%;
   }
   .grid {
     display: grid;
@@ -115,7 +138,7 @@
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
   }
   .pairs,
   .icons {
