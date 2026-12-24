@@ -1,7 +1,9 @@
 <script lang="ts">
   import Badge from '../src/Badge.svelte';
   import Button from '../src/Button.svelte';
+  import EmptyState from '../src/EmptyState.svelte';
   import Icon from '../src/Icon.svelte';
+  import Meter from '../src/Meter.svelte';
   import Panel from '../src/Panel.svelte';
   import SegmentedControl from '../src/SegmentedControl.svelte';
   import Tabs from '../src/Tabs.svelte';
@@ -82,6 +84,20 @@
       <p>With a glyph, an action and the danger edge.</p>
     </Panel>
 
+    <Panel title="Meter">
+      <div class="meters">
+        <Meter label="Time" value={104} max={300} text="1:44 of 5:00" />
+        <Meter label="Cost" value={0.3} max={0.3} text="$0.30 of $0.30" />
+      </div>
+    </Panel>
+
+    <Panel title="EmptyState">
+      <EmptyState icon="search" title="No match">
+        Try a shorter word.
+        {#snippet actions()}<Button>Clear the search</Button>{/snippet}
+      </EmptyState>
+    </Panel>
+
     <Panel title="SegmentedControl">
       <SegmentedControl
         label="Period"
@@ -153,6 +169,11 @@
     flex-wrap: wrap;
     align-items: center;
     gap: 8px;
+  }
+  .meters {
+    display: grid;
+    gap: 16px;
+    width: 100%;
   }
   .pairs,
   .icons {
