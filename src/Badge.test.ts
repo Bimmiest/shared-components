@@ -20,4 +20,10 @@ describe('Badge', () => {
 
     expect(container.querySelector('svg')).toBeNull();
   });
+
+  it.each([undefined, 'flag' as const])('has its label as its only text, with the icon %s', async (icon) => {
+    const { container } = await renderComponent(Badge, { ...(icon && { icon }), children: label('Quiet') });
+
+    expect(container.querySelector('.badge')?.textContent).toBe('Quiet');
+  });
 });

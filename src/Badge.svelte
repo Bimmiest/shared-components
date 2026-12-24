@@ -19,9 +19,9 @@
   }: { tone?: BadgeTone; icon?: IconName; dot?: boolean; children: Snippet } = $props();
 </script>
 
+<!-- No space before the label: it becomes a part of the text. -->
 <span class={['badge', tone, { dot }]}>
-  {#if icon}<Icon name={icon} size={12} />{/if}
-  {@render children()}
+  {#if icon}<Icon name={icon} size={12} />{/if}{@render children()}
 </span>
 
 <style>
