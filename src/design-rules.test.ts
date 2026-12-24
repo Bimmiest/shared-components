@@ -39,6 +39,14 @@ describe('the style of each component', () => {
   });
 });
 
+describe('the gallery', () => {
+  const gallery = readFileSync('gallery/Gallery.svelte', 'utf8');
+
+  it.each(styles.map(([file]) => file).filter((file) => file.endsWith('.svelte')))('shows %s', (file) => {
+    expect(gallery).toContain(`<${file.replace('.svelte', '')}`);
+  });
+});
+
 describe('the type scale', () => {
   it('has steps that are each larger than the step before', () => {
     const steps = ['2xs', 'xs', 'sm', 'md', 'lg', 'xl', '2xl', '3xl'].map((step) =>
