@@ -24,9 +24,9 @@ file.
   `zizmorcore/zizmor-action@*`.
 
   ```bash
-  echo '{"enabled":true,"allowed_actions":"all","sha_pinning_required":true}' | gh api -X PUT repos/Bimmiest/new-repo/actions/permissions --input -
-  gh api -X PUT repos/Bimmiest/new-repo/actions/permissions/workflow -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false
-  gh api -X PUT repos/Bimmiest/new-repo/actions/permissions/fork-pr-contributor-approval -f approval_policy=all_external_contributors
+  echo '{"enabled":true,"allowed_actions":"all","sha_pinning_required":true}' | gh api -X PUT repos/Bimmiest/shared-components/actions/permissions --input -
+  gh api -X PUT repos/Bimmiest/shared-components/actions/permissions/workflow -f default_workflow_permissions=read -F can_approve_pull_request_reviews=false
+  gh api -X PUT repos/Bimmiest/shared-components/actions/permissions/fork-pr-contributor-approval -f approval_policy=all_external_contributors
   ```
 
 - **Branches, `main`.** Require a pull request. Require these status
@@ -48,8 +48,8 @@ file.
   required check accepts neutral.
 
   ```bash
-  gh api -X PUT repos/Bimmiest/new-repo/private-vulnerability-reporting
-  gh api -X PATCH repos/Bimmiest/new-repo/code-scanning/default-setup -f state=configured
+  gh api -X PUT repos/Bimmiest/shared-components/private-vulnerability-reporting
+  gh api -X PATCH repos/Bimmiest/shared-components/code-scanning/default-setup -f state=configured
   ```
 
 - **General, Pull requests.** Allow squash merges only. Make the commit messages of the
@@ -58,7 +58,7 @@ file.
   branch after the merge.
 
   ```bash
-  gh api -X PATCH repos/Bimmiest/new-repo -F allow_merge_commit=false -F allow_rebase_merge=false -F allow_squash_merge=true -f squash_merge_commit_title=COMMIT_OR_PR_TITLE -f squash_merge_commit_message=COMMIT_MESSAGES -F delete_branch_on_merge=true
+  gh api -X PATCH repos/Bimmiest/shared-components -F allow_merge_commit=false -F allow_rebase_merge=false -F allow_squash_merge=true -f squash_merge_commit_title=COMMIT_OR_PR_TITLE -f squash_merge_commit_message=COMMIT_MESSAGES -F delete_branch_on_merge=true
   ```
 
 - **The token for the settings check.** Create a fine-grained token with
@@ -68,7 +68,7 @@ file.
   fails without it.
 
   ```bash
-  gh secret set SETTINGS_READ_TOKEN -R Bimmiest/new-repo
+  gh secret set SETTINGS_READ_TOKEN -R Bimmiest/shared-components
   ```
 
 - **A private repository.** On the Free plan, GitHub does not give a

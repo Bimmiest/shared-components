@@ -67,6 +67,8 @@ The rules for dependencies, and how to review an update. CONTRIBUTING.md has the
 
 ## In this repository
 
-Put the text of this repository here, and each deviation from a rule above,
-with its reason ([the rule](documentation.md#the-template-text-and-the-repository-text)).
-The template has no text of its own.
+- **`svelte` and `bits-ui` are peer dependencies**, with the lowest version
+  that the tests ran on
+  ([ADR 0010](adr/0010-the-package-ships-its-source-and-holds-the-design-rules.md)).
+- **The package has no dependency of its own.** An app gets no second copy of
+  anything.

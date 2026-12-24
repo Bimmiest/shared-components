@@ -10,6 +10,6 @@
     "security / trivy",
     "CodeQL"
   ],
-  "labels": ["no-issue", "scheduled-settings", "scheduled-template-sync"],
+  "labels": ["no-issue", "scheduled-settings"],
   "exceptions": []
 }

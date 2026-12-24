@@ -1,9 +1,14 @@
+import { svelte } from '@sveltejs/vite-plugin-svelte';
 import { defineConfig } from 'vitest/config';
 
 export default defineConfig({
+  plugins: [svelte()],
+  // Without the `browser` condition, `svelte` resolves to its server build, and
+  // a component cannot mount in jsdom.
+  resolve: { conditions: ['browser'] },
   test: {
-    // Node by default. A test that needs a DOM opts in per file with a
-    // `// @vitest-environment jsdom` pragma, once jsdom is a devDependency.
+    // Node by default. A test of a component opts in per file with a
+    // `// @vitest-environment jsdom` pragma, and renders with `src/test/dom.ts`.
     environment: 'node',
     include: ['src/**/*.test.ts', 'scripts/**/*.test.mjs'],
     // Every test starts from a clean slate: a spy, a stubbed global or an env
@@ -37,10 +42,7 @@ export default defineConfig({
       // Raise a floor in the same change that raises coverage; never lower one
       // to make a branch green.
       //
-      // Measured on 2026-10-04 from the placeholder module, which is 100%
-      // covered. Replacing it is the one time the floors move down: run
-      // `npm run test:coverage` on the first real module and write what it
-      // measures here, rounded down.
+      // Measured on 2026-12-24 from the first components.
       thresholds: {
         statements: 100,
         branches: 100,

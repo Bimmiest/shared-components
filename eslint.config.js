@@ -1,6 +1,7 @@
 import js from '@eslint/js';
 import vitest from '@vitest/eslint-plugin';
 import importX from 'eslint-plugin-import-x';
+import svelte from 'eslint-plugin-svelte';
 import { defineConfig, globalIgnores } from 'eslint/config';
 import globals from 'globals';
 import tseslint from 'typescript-eslint';
@@ -22,12 +23,18 @@ export default defineConfig([
   // All generated: build output and the reports the test suites write.
   globalIgnores(['dist', 'coverage', 'reports', '.claude']),
   {
-    files: ['**/*.{ts,mts}'],
+    // The Svelte components too: the script of a component is TypeScript, and
+    // the same typed rules read it.
+    files: ['**/*.{ts,mts,svelte}'],
     extends: [js.configs.recommended, tseslint.configs.strictTypeChecked],
     languageOptions: {
       ecmaVersion: 2023,
-      globals: globals.node,
-      parserOptions: { projectService: true, tsconfigRootDir: import.meta.dirname },
+      globals: { ...globals.browser, ...globals.node },
+      parserOptions: {
+        projectService: true,
+        tsconfigRootDir: import.meta.dirname,
+        extraFileExtensions: ['.svelte'],
+      },
     },
     rules: {
       // An intentionally unused identifier is prefixed `_`, the TypeScript
@@ -51,6 +58,18 @@ export default defineConfig([
       // Counts and offsets go into messages everywhere. Numbers stringify
       // predictably; objects, nullish values and the rest stay reported.
       '@typescript-eslint/restrict-template-expressions': ['error', { allowNumber: true }],
+    },
+  },
+  {
+    // What the Svelte plugin knows about a component. Its parser reads the
+    // markup, and gives the script to the TypeScript parser.
+    files: ['**/*.svelte', '**/*.svelte.ts'],
+    extends: [svelte.configs.recommended],
+    languageOptions: { parserOptions: { parser: tseslint.parser } },
+    rules: {
+      // For an app of SvelteKit: a component here gets its link from the app,
+      // which resolves it.
+      'svelte/no-navigation-without-resolve': 'off',
     },
   },
   {

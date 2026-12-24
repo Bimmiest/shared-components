@@ -203,6 +203,29 @@ heading in the topic file of that area: [ci.md](ci.md),
 
 ## In this repository
 
-Put the text of this repository here, and each deviation from a rule above,
-with its reason ([the rule](documentation.md#the-template-text-and-the-repository-text)).
-The template has no text of its own.
+### The gallery
+
+`npm run gallery` starts it, and `npm run build` writes it to `dist/`. It shows
+each component in its states, each pair of colours and each icon. A change to a
+component adds its new state there.
+
+### The hooks
+
+npm runs a `prepare` script when it installs a git dependency, so this package
+has none. Set the git hooks one time in each checkout:
+
+```bash
+node scripts/hooks-path.mjs
+```
+
+### Add a component
+
+1. Look for the behaviour in Bits UI first.
+2. Put `<Name>.svelte` and its test in `src/`. Use only the roles of
+   `src/tokens.css`.
+3. Show each state in `gallery/Gallery.svelte`.
+4. If it holds a rule of [design-rules.md](design-rules.md), name it there.
+
+### Try a change in an app
+
+In the app, run `npm install ../shared-components`. Do not commit that change.

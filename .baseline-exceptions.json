@@ -1,0 +1,9 @@
+{
+  "$comment": "Read by the shared baseline-check. Each entry is a file of repo-template's baseline that this repository does not have, with the reason.",
+  "exceptions": [
+    {
+      "file": "CHANGELOG.md",
+      "reason": "The commit SHA is the release, because an app pins a commit and nobody picks a version. The README says so (docs/standard.md, Releases)."
+    }
+  ]
+}
