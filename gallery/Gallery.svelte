@@ -2,9 +2,12 @@
   import Badge from '../src/Badge.svelte';
   import Button from '../src/Button.svelte';
   import EmptyState from '../src/EmptyState.svelte';
+  import Field from '../src/Field.svelte';
   import Icon from '../src/Icon.svelte';
   import Meter from '../src/Meter.svelte';
+  import Modal from '../src/Modal.svelte';
   import Panel from '../src/Panel.svelte';
+  import SecretField from '../src/SecretField.svelte';
   import SegmentedControl from '../src/SegmentedControl.svelte';
   import Tabs from '../src/Tabs.svelte';
   import { PAIRS } from '../src/contrast.ts';
@@ -25,6 +28,7 @@
   let palette = $state('slate');
   let view = $state('one');
   let period = $state('day');
+  let editing = $state(false);
 
   $effect(() => {
     if (theme === 'system') delete document.documentElement.dataset['theme'];
@@ -89,6 +93,36 @@
         <Meter label="Time" value={104} max={300} text="1:44 of 5:00" />
         <Meter label="Cost" value={0.3} max={0.3} text="$0.30 of $0.30" />
       </div>
+    </Panel>
+
+    <Panel title="Field and SecretField">
+      <div class="meters">
+        <Field label="Days" name="days" value="30" hint="From 1 to 30" />
+        <Field label="Days" name="wrong" value="0" error="Give a number from 1 to 30." />
+        <SecretField label="New key" name="key" />
+      </div>
+    </Panel>
+
+    <Panel title="Modal">
+      <Button
+        icon="edit"
+        onclick={() => {
+          editing = true;
+        }}
+      >
+        Edit
+      </Button>
+      {#if editing}
+        <Modal
+          title="Keep each run"
+          onclose={() => {
+            editing = false;
+          }}
+        >
+          <Field label="Days" name="keep" value="30" />
+          <div class="row"><Button tone="primary">Save</Button></div>
+        </Modal>
+      {/if}
     </Panel>
 
     <Panel title="EmptyState">
