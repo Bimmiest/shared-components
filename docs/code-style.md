@@ -146,6 +146,7 @@ the repository, for example an option of a library, with no backticks.
 
 ## In this repository
 
-Put the text of this repository here, and each deviation from a rule above,
-with its reason ([the rule](documentation.md#the-template-text-and-the-repository-text)).
-The template has no text of its own.
+- **The comment of a component is for the person who uses it.** It says which
+  value of a prop is for which job.
+- **This repository is public.** A comment does not cite an issue or an ADR of
+  a private repository, and an example has invented names only.

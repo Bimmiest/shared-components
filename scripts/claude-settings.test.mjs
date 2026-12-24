@@ -61,8 +61,7 @@ describe('the git hooks', () => {
     }
   });
 
-  it('is installed by prepare, with a script that exists', () => {
-    const [, script] = /^node (\S+)$/.exec(packageJson.scripts.prepare) ?? [];
-    expect(statSync(path.join(root, script)).isFile()).toBe(true);
+  it('is not installed by prepare, which npm runs in each app that installs this package', () => {
+    expect(packageJson.scripts.prepare).toBeUndefined();
   });
 });

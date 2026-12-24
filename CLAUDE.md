@@ -63,13 +63,11 @@ between backticks that is in no source file.
   superseded.
 - **Do not put `${{ }}` in a `run:` block.** The text of a pull request and
   the inputs get to a shell through `env:`.
-
-<!--
-Add the rules of this repository here when you find them: vendored code that
-nobody edits here, generated files and the script that makes them, and
-migrations that must apply as an upgrade. Write one line for each rule, with
-its reason.
--->
+- **This repository is public.** No name, host, issue or ADR of a private
+  repository, in a file or a commit message.
+- **Do not add a `prepare` script.** npm runs it in each app that installs this
+  package.
+- **Do not name a colour in a component.** Use a role of `src/tokens.css`.
 
 ## Not in this file
 

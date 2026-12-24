@@ -21,12 +21,6 @@
     },
     "scripts/hooks-path.mjs": {
       "comments/max-lines": 1
-    },
-    "scripts/template-sync.mjs": {
-      "comments/max-lines": 1
-    },
-    "vitest.config.ts": {
-      "comments/max-lines": 1
     }
   }
 }

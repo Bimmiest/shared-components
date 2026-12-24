@@ -1,0 +1,106 @@
+/*
+ * The colour roles, the type scale and the shape of each front end
+ * (docs/design-rules.md). A component names a role and never a colour.
+ *
+ * The values are a quiet slate, made in OKLCH. An app that has a hue of its
+ * own sets the roles again after this file, and holds them to `PAIRS` in
+ * `contrast.ts`.
+ */
+
+:root {
+  /* The ground. */
+  --ground: light-dark(#f2f3f6, #0d0f14);
+  --surface: light-dark(#fdfdfe, #16191e);
+  --raised: light-dark(#e6e8ec, #22262d);
+  --overlay: light-dark(#fdfdfe, #22262d);
+  --line: light-dark(#d1d4da, #30343c);
+  --line-soft: light-dark(#e6e8ec, #22262d);
+  --line-control: light-dark(#7c8089, #6f757f);
+  --ink: light-dark(#15181f, #e9ebef);
+  --ink-muted: light-dark(#545860, #a4a8b0);
+
+  /* Structure and action. */
+  --nav: #191e28;
+  --nav-active: #303848;
+  --nav-line: #323845;
+  --on-nav: #f3f5fa;
+  --on-nav-muted: #bdc4d2;
+  --action: light-dark(#41506c, #546383);
+  --action-hover: light-dark(#546383, #465574);
+  --on-action: #ffffff;
+  --link: light-dark(#42506b, #b9c8e5);
+  --tint: light-dark(#eaeff7, #242a36);
+  --tint-strong: light-dark(#d3dbeb, #3b4559);
+  --tint-line: light-dark(#acb8cf, #525e74);
+  --on-tint: light-dark(#2b354a, #dce5f5);
+
+  /* Runs now. */
+  --live: light-dark(#2987c8, #7fc5fe);
+  --on-live: light-dark(#ffffff, #021c30);
+  --live-soft: light-dark(#daeeff, #0f2e45);
+  --on-live-soft: light-dark(#014c78, #afdafe);
+  --live-line: light-dark(#85beed, #2a628d);
+
+  /* Needs a person. */
+  --mark: light-dark(#df8623, #f6a65d);
+  --on-mark: #321b05;
+  --mark-soft: light-dark(#fee6d3, #3d250f);
+  --on-mark-soft: light-dark(#713f01, #fdbf89);
+  --mark-line: light-dark(#ecaf79, #7e532a);
+
+  /* Stopped or failed. */
+  --danger: light-dark(#a41b3b, #f99da4);
+  --on-danger: light-dark(#ffffff, #0d0f14);
+  --danger-soft: light-dark(#fee6e7, #43191e);
+  --danger-line: light-dark(#eda9ad, #8b3a44);
+
+  /* The focus. */
+  --ring: light-dark(#016eac, #7fc5fe);
+  --ring-on-nav: #7fc5fe;
+  /* A dark surface sets this to --ring-on-nav for the controls on it. */
+  --focus: var(--ring);
+
+  /* Shadow. In the dark theme the top edge of a surface catches the light. */
+  --scrim: light-dark(rgb(16 20 30 / 0.45), rgb(0 0 0 / 0.62));
+  --shadow: 0 24px 64px -12px light-dark(rgb(16 20 30 / 0.24), rgb(0 0 0 / 0.65));
+  --shadow-low:
+    0 1px 2px light-dark(rgb(16 20 30 / 0.05), rgb(0 0 0 / 0.4)),
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.035));
+  --shadow-raise:
+    0 10px 24px -8px light-dark(rgb(16 20 30 / 0.14), rgb(0 0 0 / 0.55)),
+    inset 0 1px 0 light-dark(rgb(255 255 255 / 0), rgb(255 255 255 / 0.05));
+  --highlight: inset 0 1px 0 rgb(255 255 255 / 0.14);
+
+  /* The type scale. */
+  --text-2xs: 11px; /* The label of a column, a key, a count */
+  --text-xs: 12px; /* A badge, an ID in a row, a hint */
+  --text-sm: 13px; /* A control, a second line, the text of a table */
+  --text-md: 14px; /* Body text, the heading of a panel */
+  --text-lg: 16px; /* The heading of a section or a dialog */
+  --text-xl: 20px; /* The title of a page on a narrow screen */
+  --text-2xl: 24px; /* The title of a page */
+  --text-3xl: 30px; /* The number of a tile */
+
+  /* A control has the small radius, a panel the large one. */
+  --radius: 7px;
+  --radius-large: 12px;
+
+  /* This package has no font file. An app that wants the first font of a list adds it. */
+  --font:
+    'Inter Variable', 'Segoe UI Variable Text', 'Segoe UI', -apple-system, BlinkMacSystemFont, system-ui, Roboto,
+    'Helvetica Neue', Arial, sans-serif;
+  --mono: 'JetBrains Mono Variable', ui-monospace, 'SF Mono', 'Cascadia Mono', Menlo, Consolas, monospace;
+
+  --fast: 140ms;
+  --slow: 220ms;
+
+  color-scheme: light dark;
+}
+
+:root[data-theme='light'] {
+  color-scheme: light;
+}
+
+:root[data-theme='dark'] {
+  color-scheme: dark;
+}

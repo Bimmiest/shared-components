@@ -133,6 +133,10 @@ run the canary first in each mutation run. propslab does this with its
 
 ## In this repository
 
-Put the text of this repository here, and each deviation from a rule above,
-with its reason ([the rule](documentation.md#the-template-text-and-the-repository-text)).
-The template has no text of its own.
+- **The test runner is vitest**, and a test is next to the file that it tests.
+- **A test of a component asserts its role, its name and its state**, and not
+  its look. It starts with `// @vitest-environment jsdom`, and renders with
+  `renderComponent()` of `src/test/dom.ts`.
+- **`src/design-rules.test.ts` reads the styles**: no colour in a component, no
+  token that is not there, and no font size outside the scale.
+- **The coverage floors apply to the `.ts` files**, and not to a component.

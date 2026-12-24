@@ -1,9 +1,9 @@
 {
   // The compiler options every tsconfig here extends. tsconfig.json type-checks
-  // everything and emits nothing; tsconfig.build.json emits `src/` to `dist/`.
+  // everything and emits nothing. The package ships its source.
   "compilerOptions": {
     "target": "ES2023",
-    "lib": ["ES2023"],
+    "lib": ["ES2023", "DOM", "DOM.Iterable"],
     "module": "NodeNext",
     "moduleResolution": "NodeNext",
     "moduleDetection": "force",
