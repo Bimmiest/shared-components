@@ -1,5 +1,6 @@
 // @vitest-environment jsdom
-import { describe, expect, it } from 'vitest';
+import { fireEvent } from '@testing-library/svelte';
+import { describe, expect, it, vi } from 'vitest';
 import { label, renderComponent } from './test/dom.ts';
 import Button from './Button.svelte';
 
@@ -53,5 +54,21 @@ describe('Button', () => {
 
     expect(link.classList.contains('icon-only')).toBe(true);
     expect(link.querySelector('span')?.classList.contains('sr-only')).toBe(true);
+  });
+
+  it('keeps its name and the focus while it is busy, and a press does nothing', async () => {
+    const onclick = vi.fn();
+    const { getByRole, rerender } = await renderComponent(Button, { children: label('Save'), icon: 'check', onclick });
+    const button = getByRole('button', { name: 'Save' });
+    button.focus();
+    await fireEvent.click(button);
+    await rerender({ busy: true });
+
+    expect(await fireEvent.click(button)).toBe(false);
+    expect(onclick).toHaveBeenCalledTimes(1);
+    expect(getByRole('button', { name: 'Save' }).getAttribute('aria-disabled')).toBe('true');
+    expect(button.getAttribute('aria-busy')).toBe('true');
+    expect(button.querySelector('svg')).toBeNull();
+    expect(document.activeElement).toBe(button);
   });
 });

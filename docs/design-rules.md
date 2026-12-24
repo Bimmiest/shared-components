@@ -28,7 +28,7 @@ looks.
 | A detail page has this order: name and state, result, how it got there, raw data. | Review |
 | A page uses the full width. Only running text has a limit, at 80 characters. | Review |
 | One box for one block. There is no card in a card. | Review |
-| Space comes from one scale: 4, 8, 12, 16, 24 and 32 px. | Review |
+| Space comes from one scale: 4, 8, 12, 16, 24 and 32 px. | Test |
 | A page works at 390 px and does not scroll to the side. A wide table scrolls in its own box. | Review |
 | A filter, a tab, a page number and an open dialog are in the URL. Back and a shared link work. | Review |
 
@@ -86,7 +86,7 @@ Each view of data has a form for each of these cases:
 | A row shows at most two actions, the most frequent ones. The rest are behind one `more` button. | Review |
 | An action that can be undone does not ask. It offers Undo. | Review |
 | An action that cannot be undone asks first, in a dialog that names its target. | Review |
-| A button that waits keeps its text, shows that it works, and cannot be pressed twice. | Review |
+| A button that waits keeps its text, shows that it works, and cannot be pressed twice. | Component |
 | A wait of more than 10 seconds shows its progress, or its time so far. | Review |
 | A control that is off has the reason next to it, as text. | Review |
 
@@ -102,7 +102,7 @@ Each view of data has a form for each of these cases:
 | A setting is in the app by default, and has exactly one environment variable. One list in the code makes the two. | Review |
 | A setting that the environment sets shows a lock. | Review |
 | A secret can be written, and is never shown. | Review |
-| A tab opens another view, and has an underline. A choice of one value has a box. | Review |
+| A tab opens another view, and has an underline. A choice of one value has a box. | Component |
 
 ## Tables
 
@@ -126,7 +126,7 @@ Each view of data has a form for each of these cases:
 | Rule | Check |
 |---|---|
 | Each control works with the keyboard. The focus is visible, and goes back when a dialog closes. | Review |
-| A target is at least 24 px, and 44 px on a touch screen. | Review |
+| A target is at least 24 px, and 44 px on a touch screen. | Test |
 | A button with only an icon has a name for a screen reader. | Component |
 | The text in a field is 16 px on a touch screen, so that iOS does not zoom. | Review |
 | A tooltip never holds something that a decision needs. | Review |

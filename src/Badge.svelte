@@ -28,8 +28,8 @@
   .badge {
     display: inline-flex;
     align-items: center;
-    gap: 6px;
-    padding: 0 7px;
+    gap: 4px;
+    padding: 0 8px;
     border: 1px solid var(--line);
     border-radius: 6px;
     background: var(--surface);

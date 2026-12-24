@@ -86,7 +86,7 @@
     justify-content: space-between;
     gap: 8px 12px;
     min-height: 48px;
-    padding: 14px 14px 0 20px;
+    padding: 16px 16px 0;
   }
   .head:has(+ .flush) {
     padding-bottom: 12px;
@@ -135,19 +135,19 @@
   .actions {
     display: flex;
     align-items: center;
-    gap: 6px;
+    gap: 8px;
   }
   .body {
     display: flex;
     flex-direction: column;
     align-items: flex-start;
     flex: 1;
-    gap: 14px;
+    gap: 16px;
     min-width: 0;
-    padding: 12px 20px 20px;
+    padding: 12px 16px 16px;
   }
   .body:not(.flush):first-child {
-    padding-top: 20px;
+    padding-top: 16px;
   }
   .flush {
     padding: 0;

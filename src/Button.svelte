@@ -19,6 +19,9 @@
    *
    * `iconOnly` shows the icon and not the text, for a small control in a row.
    * The text stays the name of the control for a screen reader.
+   *
+   * `busy` shows that the action goes on. The button keeps its text and the
+   * focus, and a press does nothing. A link does not use it.
    */
   interface Props extends Omit<HTMLAttributes<HTMLElement>, 'class' | 'style'> {
     tone?: 'primary' | 'secondary' | 'danger' | 'quiet';
@@ -31,6 +34,7 @@
     disabled?: boolean;
     formaction?: string;
     iconOnly?: boolean;
+    busy?: boolean;
     children: Snippet;
     [data: `data-${string}`]: unknown;
   }
@@ -45,9 +49,17 @@
     disabled,
     formaction,
     iconOnly = false,
+    busy = false,
     children,
     ...rest
   }: Props = $props();
+
+  /** Stops the press before the owner or the form gets it. `disabled` would lose the focus. */
+  function hold(event: Event): void {
+    if (!busy) return;
+    event.preventDefault();
+    event.stopImmediatePropagation();
+  }
 </script>
 
 {#if href === undefined}
@@ -60,8 +72,11 @@
     {formaction}
     formnovalidate={formaction === undefined ? undefined : true}
     {...rest}
+    aria-busy={busy || undefined}
+    aria-disabled={busy || rest['aria-disabled']}
+    onclickcapture={hold}
   >
-    {#if icon}<Icon name={icon} />{/if}
+    {#if busy}<span class="spinner"></span>{:else if icon}<Icon name={icon} />{/if}
     <span class={{ 'sr-only': iconOnly }}>{@render children()}</span>
   </button>
 {:else}
@@ -78,9 +93,9 @@
     display: inline-flex;
     align-items: center;
     justify-content: center;
-    gap: 7px;
+    gap: 8px;
     min-height: 36px;
-    padding: 6px 14px;
+    padding: 4px 16px;
     border: 1px solid var(--line);
     border-radius: var(--radius);
     background: var(--surface);
@@ -152,5 +167,35 @@
   .button:disabled {
     cursor: not-allowed;
     opacity: 0.6;
+  }
+  .button[aria-busy] {
+    cursor: progress;
+  }
+  /* With less motion, the open ring stays and does not turn. */
+  .spinner {
+    flex: none;
+    width: 14px;
+    height: 14px;
+    border: 2px solid currentColor;
+    border-top-color: transparent;
+    border-radius: 50%;
+  }
+  @media (prefers-reduced-motion: no-preference) {
+    .spinner {
+      animation: turn 900ms linear infinite;
+    }
+    @keyframes turn {
+      to {
+        transform: rotate(1turn);
+      }
+    }
+  }
+  @media (pointer: coarse) {
+    .button {
+      min-height: 44px;
+    }
+    .icon-only {
+      width: 44px;
+    }
   }
 </style>

@@ -15,7 +15,7 @@ Svelte components, colours and design rules that several web apps share.
 
 ## Highlights
 
-- **Components on [Bits UI](https://bits-ui.com)**: `Badge`, `Button`, `Icon`, `Panel` and `Tabs`.
+- **Components on [Bits UI](https://bits-ui.com)**: `Badge`, `Button`, `Icon`, `Panel`, `SegmentedControl` and `Tabs`.
 - **One set of colour roles** in light and dark, with a contrast that a test holds.
 - **One [design guide](docs/design-rules.md)**, where each rule names the check that holds it.
 - **Plain source**: no build step, no registry, and no dependency of its own.
