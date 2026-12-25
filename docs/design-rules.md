@@ -37,6 +37,7 @@ looks.
 | Rule | Check |
 |---|---|
 | A title or a heading is in Title Case. All other text is in sentence case: a label, a button, a tab, a badge. | Review |
+| A title or a heading is one or two words, and never a sentence. The name of a thing keeps its own length. | Review |
 | A label is one to three words. No text explains the page, and no subtitle repeats the title. | Review |
 | A sentence is only for content, an error, or an action that cannot be undone. | Review |
 | A button has a verb and its object: "Delete token", not "OK". | Review |

@@ -45,7 +45,7 @@ a part that shows the data of one app stays in that app.
   import Panel from 'shared-components/Panel.svelte';
 </script>
 
-<Panel title="Nightly backup">
+<Panel title="Nightly Backup">
   <Badge tone="live" dot>Running</Badge>
 </Panel>
 ```

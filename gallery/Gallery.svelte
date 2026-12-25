@@ -95,7 +95,7 @@
       </div>
     </Panel>
 
-    <Panel title="Field and SecretField">
+    <Panel title="Field">
       <div class="meters">
         <Field label="Days" name="days" value="30" hint="From 1 to 30" />
         <Field label="Days" name="wrong" value="0" error="Give a number from 1 to 30." />
@@ -114,7 +114,7 @@
       </Button>
       {#if editing}
         <Modal
-          title="Keep each run"
+          title="Retention"
           onclose={() => {
             editing = false;
           }}
@@ -126,7 +126,7 @@
     </Panel>
 
     <Panel title="EmptyState">
-      <EmptyState icon="search" title="No match">
+      <EmptyState icon="search" title="No Match">
         Try a shorter word.
         {#snippet actions()}<Button>Clear the search</Button>{/snippet}
       </EmptyState>
