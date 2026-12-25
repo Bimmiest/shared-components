@@ -28,6 +28,9 @@ looks.
 | A detail page has this order: name and state, result, how it got there, raw data. | Review |
 | A page uses the full width. Only running text has a limit, at 80 characters. | Review |
 | One box for one block. There is no card in a card. | Review |
+| Blocks with different amounts of content are packed in columns: the next block comes directly below a short one. | Review |
+| Cards of one kind have one height in each row, and the last row fills the width. | Review |
+| A block with no content and no next step is not drawn. | Review |
 | Space comes from one scale: 4, 8, 12, 16, 24 and 32 px. | Test |
 | A page works at 390 px and does not scroll to the side. A wide table scrolls in its own box. | Review |
 | A filter, a tab, a page number and an open dialog are in the URL. Back and a shared link work. | Review |
