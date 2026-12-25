@@ -102,6 +102,7 @@ Each view of data has a form for each of these cases:
 | A save button is on until it sends. The check runs when a person presses it. | Review |
 | An error is next to its field, says how to correct it, and keeps what the person typed. | Review |
 | The page shows the value of a setting. A person edits it in a modal. | Review |
+| A field in a modal takes the full width of the modal. | Component |
 | The modal has its own URL. With no script, that URL gives the same form as a page. | Review |
 | A setting is in the app by default, and has exactly one environment variable. One list in the code makes the two. | Review |
 | A setting that the environment sets shows a lock. | Review |
